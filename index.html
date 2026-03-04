@@ -162,6 +162,42 @@
       text-align: center;
     }
 
+    .love-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .love-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .love-heart {
+      font-size: clamp(5rem, 31vw, 9.4rem);
+      line-height: 1;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.3));
+      transform: scale(0.3);
+      opacity: 0;
+    }
+
+    .love-overlay.active .love-heart {
+      animation: love-pulse 900ms ease-in-out 3 forwards;
+    }
+
+    @keyframes love-pulse {
+      0% { transform: scale(0.25); opacity: 0; }
+      18% { transform: scale(1); opacity: 1; }
+      42% { transform: scale(0.78); opacity: 0.94; }
+      68% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(0.25); opacity: 0; }
+    }
+
     .label {
       margin: 0;
       font-size: 0.75rem;
@@ -236,6 +272,15 @@
       background: var(--btn-reset-hover);
     }
 
+    #love-btn {
+      min-width: min(88vw, 420px);
+      background: linear-gradient(160deg, #e35f83, #c43a64);
+    }
+
+    #love-btn:hover {
+      background: linear-gradient(160deg, #f06a91, #d24772);
+    }
+
     @media (max-width: 460px) {
       .app {
         gap: 0.75rem;
@@ -247,6 +292,10 @@
 
       button {
         min-width: 6.5rem;
+      }
+
+      #love-btn {
+        min-width: 100%;
       }
     }
   </style>
@@ -266,11 +315,15 @@
           <h1 id="time-display" aria-live="polite">00:00.00</h1>
         </div>
       </section>
+      <div class="love-overlay" id="love-overlay" aria-hidden="true">
+        <div class="love-heart" role="img" aria-label="Heart">&#x2764;&#xFE0F;</div>
+      </div>
     </main>
 
     <div class="controls">
       <button id="toggle-btn" data-state="stopped" type="button">Start</button>
       <button id="reset-btn" type="button">Reset</button>
+      <button id="love-btn" type="button">If you love me click here</button>
     </div>
   </div>
 
@@ -278,11 +331,14 @@
     const timeDisplay = document.getElementById('time-display');
     const toggleBtn = document.getElementById('toggle-btn');
     const resetBtn = document.getElementById('reset-btn');
+    const loveBtn = document.getElementById('love-btn');
+    const loveOverlay = document.getElementById('love-overlay');
 
     let isRunning = false;
     let startTimeMs = 0;
     let elapsedMs = 0;
     let frameId = null;
+    let loveAnimationRunning = false;
 
     function formatElapsed(totalMs) {
       const totalHundredths = Math.floor(totalMs / 10);
@@ -345,6 +401,26 @@
       render();
     }
 
+    function runLoveAnimation() {
+      if (loveAnimationRunning) {
+        return;
+      }
+
+      loveAnimationRunning = true;
+      loveBtn.style.display = 'none';
+      toggleBtn.disabled = true;
+      resetBtn.disabled = true;
+      loveOverlay.classList.add('active');
+
+      setTimeout(() => {
+        loveOverlay.classList.remove('active');
+        toggleBtn.disabled = false;
+        resetBtn.disabled = false;
+        loveBtn.style.display = '';
+        loveAnimationRunning = false;
+      }, 2800);
+    }
+
     toggleBtn.addEventListener('click', () => {
       if (isRunning) {
         stop();
@@ -354,10 +430,13 @@
     });
 
     resetBtn.addEventListener('click', reset);
+    loveBtn.addEventListener('click', runLoveAnimation);
 
     render();
   </script>
 </body>
 </html>
+
+
 
 
