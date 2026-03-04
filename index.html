@@ -43,6 +43,24 @@
       gap: 1rem;
     }
 
+    .greeting {
+      margin: 0;
+      width: min(88vw, 420px);
+      text-align: center;
+      font-size: clamp(1.2rem, 3.8vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #f3f7ff;
+      padding: 0.62rem 1rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(19, 47, 80, 0.5) 100%);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
     .watch {
       width: min(88vw, 420px);
       aspect-ratio: 1 / 1;
@@ -235,6 +253,7 @@
 </head>
 <body>
   <div class="app">
+    <p class="greeting">Hey Elisha</p>
     <main class="watch" aria-label="Stopwatch watch face">
       <div class="portrait-wrap" aria-hidden="true">
         <div class="portrait-frame">
@@ -340,3 +359,5 @@
   </script>
 </body>
 </html>
+
+
